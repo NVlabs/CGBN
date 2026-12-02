@@ -51,6 +51,10 @@ __host__ __device__ int64_t LOOP_COUNT(uint32_t bits, test_t test) {
     return 8192/bits;
   else if(test==xt_mont_reduce)
     return 100*8192/bits;
+  else if(test==xt_mont_mul)
+    return 100*8192/bits;
+  else if(test==xt_mont_sqr)
+    return 100*8192/bits;
   else if(test==xt_gcd)
     return 10*8192/bits;
   else if(test==xt_modinv)
@@ -135,6 +139,8 @@ class xmp_tester {
   __device__ __forceinline__ void x_test_sqrt(x_instance_t *instances);
   __device__ __forceinline__ void x_test_powm_odd(x_instance_t *instances);
   __device__ __forceinline__ void x_test_mont_reduce(x_instance_t *instances);
+  __device__ __forceinline__ void x_test_mont_mul(x_instance_t *instances);
+  __device__ __forceinline__ void x_test_mont_sqr(x_instance_t *instances);
   __device__ __forceinline__ void x_test_gcd(x_instance_t *instances);
   __device__ __forceinline__ void x_test_modinv(x_instance_t *instances);
 };
@@ -162,6 +168,10 @@ void x_run_test(test_t operation, typename xmp_tester<tpi, bits>::x_instance_t *
     x_test_powm_odd_kernel<tpi, bits><<<blocks, threads>>>(instances, count);
   else if(operation==xt_mont_reduce) 
     x_test_mont_reduce_kernel<tpi, bits><<<blocks, threads>>>(instances, count);
+  else if(operation==xt_mont_mul)
+    x_test_mont_mul_kernel<tpi, bits><<<blocks, threads>>>(instances, count);
+  else if(operation==xt_mont_sqr)
+    x_test_mont_sqr_kernel<tpi, bits><<<blocks, threads>>>(instances, count);
   else if(operation==xt_gcd) 
     x_test_gcd_kernel<tpi, bits><<<blocks, threads>>>(instances, count);
   else if(operation==xt_modinv) 

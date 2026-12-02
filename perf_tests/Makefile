@@ -36,7 +36,7 @@ xmp-run: xmp_tester
 gmp_tester:
 	g++ $(INC) $(LIB) gmp_tester.cc -o gmp_tester -lgmp -fopenmp
 
-xmp_tester: 
+xmp_tester:
 	@echo
 	@echo Please run one of the following:
 	@echo "   make kepler"
