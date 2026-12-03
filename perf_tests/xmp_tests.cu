@@ -268,6 +268,84 @@ __global__ void x_test_mont_reduce_kernel(typename xmp_tester<tpi, bits>::x_inst
 
 
 /**************************************************************************
+ * Mont mul
+ **************************************************************************/
+
+template<uint32_t tpi, uint32_t bits>
+__device__ __forceinline__ void xmp_tester<tpi, bits>::x_test_mont_mul(xmp_tester<tpi, bits>::x_instance_t *instances) {
+  int32_t  LOOPS=LOOP_COUNT(bits, xt_mont_mul);
+  bn_t     x0, x1, o0, r;
+  uint32_t np0;
+
+  _env.load(x0, &(instances[_instance].x0));
+  _env.load(x1, &(instances[_instance].x1));
+  _env.load(o0, &(instances[_instance].o0));
+
+  _env.bitwise_mask_and(x0, x0, bits-1);
+  _env.bitwise_mask_and(x1, x1, bits-1);
+  _env.bitwise_mask_ior(o0, o0, -1);
+
+  np0=-_env.binary_inverse_ui32(_env.get_ui32(o0));
+
+  _env.set(r, x0);
+  #pragma nounroll
+  for(int32_t loop=0;loop<LOOPS;loop++)
+    _env.mont_mul(r, r, x1, o0, np0);
+
+  _env.store(&(instances[_instance].r), r);
+}
+
+template<uint32_t tpi, uint32_t bits>
+__global__ void x_test_mont_mul_kernel(typename xmp_tester<tpi, bits>::x_instance_t *instances, uint32_t count) {
+  uint32_t instance=(blockIdx.x*blockDim.x + threadIdx.x)/tpi;
+
+  if(instance>=count)
+    return;
+
+  xmp_tester<tpi, bits> tester(cgbn_no_checks, NULL, instance);
+  tester.x_test_mont_mul(instances);
+}
+
+
+/**************************************************************************
+ * Mont sqr
+ **************************************************************************/
+
+template<uint32_t tpi, uint32_t bits>
+__device__ __forceinline__ void xmp_tester<tpi, bits>::x_test_mont_sqr(xmp_tester<tpi, bits>::x_instance_t *instances) {
+  int32_t  LOOPS=LOOP_COUNT(bits, xt_mont_sqr);
+  bn_t     x0, o0, r;
+  uint32_t np0;
+
+  _env.load(x0, &(instances[_instance].x0));
+  _env.load(o0, &(instances[_instance].o0));
+
+  _env.bitwise_mask_and(x0, x0, bits-1);
+  _env.bitwise_mask_ior(o0, o0, -1);
+
+  np0=-_env.binary_inverse_ui32(_env.get_ui32(o0));
+
+  _env.set(r, x0);
+  #pragma nounroll
+  for(int32_t loop=0;loop<LOOPS;loop++)
+    _env.mont_sqr(r, r, o0, np0);
+
+  _env.store(&(instances[_instance].r), r);
+}
+
+template<uint32_t tpi, uint32_t bits>
+__global__ void x_test_mont_sqr_kernel(typename xmp_tester<tpi, bits>::x_instance_t *instances, uint32_t count) {
+  uint32_t instance=(blockIdx.x*blockDim.x + threadIdx.x)/tpi;
+
+  if(instance>=count)
+    return;
+
+  xmp_tester<tpi, bits> tester(cgbn_no_checks, NULL, instance);
+  tester.x_test_mont_sqr(instances);
+}
+
+
+/**************************************************************************
  * GCD
  **************************************************************************/
 

@@ -44,6 +44,8 @@ typedef enum {
   xt_sqrt,
   xt_powm_odd,
   xt_mont_reduce,
+  xt_mont_mul,
+  xt_mont_sqr,
   xt_gcd,
   xt_modinv,
 
@@ -94,6 +96,10 @@ test_t xt_parse(const char *name) {
     return xt_powm_odd;
   else if(strcmp(name, "mont_reduce")==0)
     return xt_mont_reduce;
+  else if(strcmp(name, "mont_mul")==0)
+    return xt_mont_mul;
+  else if(strcmp(name, "mont_sqr")==0)
+    return xt_mont_sqr;
   else if(strcmp(name, "gcd")==0)
     return xt_gcd;
   else if(strcmp(name, "modinv")==0)
@@ -119,6 +125,10 @@ const char *test_name(test_t test) {
       return "powm_odd";
     case gt_mont_reduce: case xt_mont_reduce:
       return "mont_reduce";
+    case xt_mont_mul:
+      return "mont_mul";
+    case xt_mont_sqr:
+      return "mont_sqr";
     case gt_gcd: case xt_gcd:
       return "gcd";
     case gt_modinv: case xt_modinv:
