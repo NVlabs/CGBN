@@ -124,6 +124,12 @@ Computes **_a + b_** and stores the result in **_r_**.  &nbsp; If the sum result
 
 Computes **_a - b_** and stores the result in **_r_**. &nbsp; If **_b>a_** then -1 is returned to all threads, otherwise return 0.
 
+---
+
+`int32_t cgbn_negate(cgbn_env_t env, cgbn_t &r, const cgbn_t &a)`
+
+Computes **_-a_** (i.e., **_0 - a_** mod **_2<sup>bits</sup>_**) and stores the result in **_r_**. &nbsp; If **_a > 0_** then -1 is returned to all threads, otherwise return 0.
+
 ##### Multiplication
 
 `void cgbn_mul(cgbn_env_t env, cgbn_t &r, const cgbn_t &a, const cgbn_t &b)`
